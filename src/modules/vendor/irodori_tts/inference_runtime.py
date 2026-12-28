@@ -1888,7 +1888,7 @@ def _reference_latent_key(
 
 def _load_audio(path: str | Path) -> tuple[torch.Tensor, int]:
     try:
-        return torchaudio.load(str(path))
+        return soundfile.read(str(path), dtype="float32", always_2d=True)
     except RuntimeError:
         import soundfile as sf
 

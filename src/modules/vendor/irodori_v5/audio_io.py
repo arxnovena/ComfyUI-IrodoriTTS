@@ -11,7 +11,7 @@ import torchaudio
 def load_audio(path: str | Path) -> tuple[torch.Tensor, int]:
     """Read an audio file as ``(waveform (channels, samples) float32, sample rate in Hz)``."""
     try:
-        return torchaudio.load(str(path))
+        return soundfile.read(str(path), dtype="float32", always_2d=True)
     except RuntimeError:
         # torchaudio has no usable backend for this file; soundfile reads common formats.
         import soundfile as sf
