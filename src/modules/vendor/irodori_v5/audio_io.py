@@ -6,7 +6,7 @@ from pathlib import Path
 
 import torch
 import torchaudio
-
+import soundfile
 
 def load_audio(path: str | Path) -> tuple[torch.Tensor, int]:
     """Read an audio file as ``(waveform (channels, samples) float32, sample rate in Hz)``."""
